@@ -20,13 +20,16 @@
 
 package com.keylesspalace.tusky.components.preference
 
+import android.content.pm.PackageManager
 import android.os.Bundle
 import android.widget.Toast
+import androidx.preference.ListPreference
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 import com.keylesspalace.tusky.R
 import com.keylesspalace.tusky.appstore.EventHub
 import com.keylesspalace.tusky.appstore.PreferenceChangedEvent
+import com.keylesspalace.tusky.components.notifications.NotificationDelivery
 import com.keylesspalace.tusky.core.extensions.getNonNullString
 import com.keylesspalace.tusky.core.logging.CrashHandler
 import com.keylesspalace.tusky.db.AccountManager
@@ -58,6 +61,26 @@ class PreferencesFragment : PreferenceFragmentCompat() {
 
     private val iconSize by lazy { resources.getDimensionPixelSize(R.dimen.preference_icon_size) }
     private var httpProxyPref: Preference? = null
+
+    //UnifiedPush
+    private val notificationDelivery: NotificationDelivery by inject()
+
+    private fun setNotificationMethodEntries(preference: ListPreference) {
+        val packageManager = requireContext().packageManager
+        val distributors = notificationDelivery.distributors()
+        val labels = distributors.map { packageName ->
+            try {
+                packageManager.getApplicationInfo(packageName, 0).loadLabel(packageManager)
+            } catch (e: PackageManager.NameNotFoundException) {
+                packageName
+            }
+        }
+        val default = getString(R.string.notification_method_default)
+
+        preference.entries = (listOf<CharSequence>(default) + labels).toTypedArray()
+        preference.entryValues =
+            (listOf(NotificationDelivery.METHOD_DEFAULT) + distributors).toTypedArray()
+    }
 
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         makePreferenceScreen {
@@ -228,12 +251,23 @@ class PreferencesFragment : PreferenceFragmentCompat() {
                 }
             }
 
-                //UnifiedPush
+            //UnifiedPush
             preferenceCategory(R.string.pref_title_notification) {
                 listPreference {
                     setTitle(R.string.pref_title_notification_method)
+                    key = PrefKeys.NOTIFICATION_METHOD
+                    setDefaultValue(NotificationDelivery.METHOD_DEFAULT)
+                    setNotificationMethodEntries(this)
+                    //Use the built-in method if no distributor is found
+                    setSummaryProvider { entry ?: getString(R.string.notification_method_default) }
+                    //Save the preferred distributor
+                    setOnPreferenceChangeListener { _, _ ->
+                        view?.post { notificationDelivery.apply() }
+                        true
+                    }
                 }
             }
+
             preferenceCategory(R.string.pref_title_composing) {
                 switchPreference {
                     setDefaultValue(false)

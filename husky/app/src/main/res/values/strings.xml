@@ -738,4 +738,5 @@
 
     <string name="custom_emoji_page__placeholder">Search for emojis…</string>
     <string name="pref_title_notification_method">Notification Method</string>
+    <string name="notification_method_default">Built-in</string>
 </resources>

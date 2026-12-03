@@ -14,6 +14,7 @@ class NotificationFetcher(
     private val notifier: Notifier
 ) {
 
+    @Synchronized
     fun fetchAndShow() {
         for (account in accountManager.getAllAccountsOrderedByActive()) {
             if (account.notificationsEnabled) {

@@ -1,12 +1,12 @@
 package com.keylesspalace.tusky.service
 
-
 import androidx.work.ExistingWorkPolicy
 import androidx.work.OneTimeWorkRequest
 import androidx.work.WorkManager
 import com.keylesspalace.tusky.components.notifications.NotificationWorker
 import com.keylesspalace.tusky.db.AccountManager
 import com.keylesspalace.tusky.network.MastodonApi
+import com.keylesspalace.tusky.components.notifications.NotificationDelivery
 import io.reactivex.schedulers.Schedulers
 import org.koin.android.ext.android.inject
 import org.unifiedpush.android.connector.FailedReason
@@ -19,7 +19,10 @@ class HuskyPushService : PushService() {
     private val api: MastodonApi by inject()
     private val accounts: AccountManager by inject()
 
+    private val notificationDelivery: NotificationDelivery by inject()
+
     override fun onNewEndpoint(endpoint: PushEndpoint, instance: String) {
+        if (!notificationDelivery.usesUnifiedPush()) return
         val account = find(instance) ?: return
         val keys = endpoint.pubKeySet ?: return
         // Types Pleroma accepts; Husky still filters locally

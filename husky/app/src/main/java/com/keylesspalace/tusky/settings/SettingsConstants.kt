@@ -98,4 +98,7 @@ object PrefKeys {
     const val CRASH_HANDLER_ENABLE = "enableCrashHanlder"
 
     const val REPLAY_VIDEO = "enableReplayVideo"
+
+    //UnifiedPush
+    const val NOTIFICATION_METHOD ="notificationMethod"
 }

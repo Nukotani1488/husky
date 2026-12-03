@@ -27,6 +27,7 @@ import androidx.room.Room
 import androidx.work.WorkerFactory
 import com.keylesspalace.tusky.appstore.EventHub
 import com.keylesspalace.tusky.appstore.EventHubImpl
+import com.keylesspalace.tusky.components.notifications.NotificationDelivery
 import com.keylesspalace.tusky.components.notifications.NotificationFetcher
 import com.keylesspalace.tusky.components.notifications.NotificationWorkerFactory
 import com.keylesspalace.tusky.components.notifications.Notifier
@@ -56,6 +57,11 @@ val appModule = module {
 
     single {
         NotificationFetcher(get(), get(), get())
+    }
+
+    //UnifiedPush
+    single {
+        NotificationDelivery(androidContext(), get(), get(), get())
     }
 
     single {

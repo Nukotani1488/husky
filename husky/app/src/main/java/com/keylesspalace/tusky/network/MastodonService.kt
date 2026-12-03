@@ -37,6 +37,8 @@ import okhttp3.ResponseBody
 import retrofit2.Call
 import retrofit2.Response
 import retrofit2.Retrofit
+//UnifiedPush
+import com.keylesspalace.tusky.entity.AppInfo
 
 class MastodonService(private val retrofit: Retrofit) : MastodonApi {
 
@@ -667,5 +669,24 @@ class MastodonService(private val retrofit: Retrofit) : MastodonApi {
 
     override fun updateAccountNote(accountId: String, note: String): Single<Relationship> {
         return api.updateAccountNote(accountId, note)
+    }
+
+    override fun appInfo(auth: String, domain: String): Single<AppInfo> {
+        return api.appInfo(auth, domain)
+    }
+
+    override fun subscribePush(
+        auth: String,
+        domain: String,
+        endpoint: String,
+        p256dh: String,
+        authSecret: String,
+        alerts: Map<String, Boolean>
+    ): Completable {
+        return api.subscribePush(auth, domain, endpoint, p256dh, authSecret, alerts)
+    }
+
+    override fun unsubscribePush(auth: String, domain: String): Completable {
+        return api.unsubscribePush(auth, domain)
     }
 }

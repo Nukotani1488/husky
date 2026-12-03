@@ -1,5 +1,5 @@
 [versions]
-agp = "9.4.1"
+agp = "9.5.3"
 androidSvg = "1.4"
 androidx-appcompat = "1.7.0"
 androidx-browser = "1.8.0"
@@ -35,7 +35,7 @@ gradle-ktlint = "14.2.0"
 koin = "4.0.4"
 kotlin = "2.2.10"
 kotlinx = "1.10.2"
-ksp = "2.2.10-2.0.2"
+ksp = "2.3.6"
 imageCropper = "4.6.0"
 markdownEdit = "1.0.0"
 material = "1.12.0"
@@ -55,6 +55,8 @@ testing-mockito = "5.23.0"
 testing-mockito-kotlin = "2.2.0"
 testing-robolectric = "4.17"
 timber = "5.0.1"
+#UnifiedPush
+unifiedpush = "3.0.10"
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
@@ -140,3 +142,5 @@ testing-mockito-core = { module = "org.mockito:mockito-core", version.ref = "tes
 testing-mockito-kotlin = { module = "com.nhaarman.mockitokotlin2:mockito-kotlin", version.ref = "testing-mockito-kotlin" }
 testing-robolectric = { module = "org.robolectric:robolectric", version.ref = "testing-robolectric" }
 timber = { module = "com.jakewharton.timber:timber", version.ref = "timber" }
+#UnifiedPush
+unifiedpush = { module = "org.unifiedpush.android:connector", version = "3.0.10" }

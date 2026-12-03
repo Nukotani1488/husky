@@ -129,6 +129,7 @@ import com.uber.autodispose.android.lifecycle.autoDispose
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.schedulers.Schedulers
 import org.koin.android.ext.android.inject
+import org.unifiedpush.android.connector.UnifiedPush
 import timber.log.Timber
 
 class MainActivity : BottomSheetActivity(), ActionButtonActivity {
@@ -360,6 +361,24 @@ class MainActivity : BottomSheetActivity(), ActionButtonActivity {
             } else {
                 StreamingService.stopStreaming(this)
                 NotificationHelper.enablePullNotifications(this)
+            }
+
+            //UnifiedPush
+            UnifiedPush.tryUseCurrentOrDefaultDistributor(this) { ok ->
+                if (!ok) return@tryUseCurrentOrDefaultDistributor
+                StreamingService.stopStreaming(this)
+                NotificationHelper.enablePullNotifications(this)
+                accountManager.value.getAllAccountsOrderedByActive()
+                    .filter { it.notificationsEnabled }
+                    .forEach { account ->
+                        mastodonApi.appInfo("Bearer ${account.accessToken}", account.domain)
+                            .subscribeOn(Schedulers.io())
+                            .observeOn(AndroidSchedulers.mainThread())
+                            .autoDispose(this, Lifecycle.Event.ON_DESTROY)
+                            .subscribe({
+                                UnifiedPush.register(this, account.id.toString(), account.fullName, it.vapidKey)
+                            }, { Timber.e(it, "VAPID key fetch failed") })
+                    }
             }
         } else {
             disablePushNotifications()

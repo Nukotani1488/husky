@@ -52,6 +52,8 @@ import retrofit2.Callback
 import retrofit2.Response
 import timber.log.Timber
 
+private const val OAUTH_SCOPES = "read write follow push"
+
 class LoginActivity : BaseActivity() {
 
     private val binding by viewBinding(ActivityLoginBinding::inflate)

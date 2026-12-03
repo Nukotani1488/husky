@@ -25,6 +25,7 @@ import com.keylesspalace.tusky.entity.AccessToken
 import com.keylesspalace.tusky.entity.Account
 import com.keylesspalace.tusky.entity.Announcement
 import com.keylesspalace.tusky.entity.AppCredentials
+import com.keylesspalace.tusky.entity.AppInfo
 import com.keylesspalace.tusky.entity.Attachment
 import com.keylesspalace.tusky.entity.Chat
 import com.keylesspalace.tusky.entity.ChatMessage
@@ -58,6 +59,7 @@ import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.DELETE
 import retrofit2.http.Field
+import retrofit2.http.FieldMap
 import retrofit2.http.FormUrlEncoded
 import retrofit2.http.GET
 import retrofit2.http.HTTP
@@ -767,4 +769,29 @@ interface MastodonApi {
         @Path("id") accountId: String,
         @Field("comment") note: String
     ): Single<Relationship>
+
+    //UnifiedPush
+
+    @GET("api/v1/apps/verify_credentials")
+    fun appInfo(
+        @Header("Authorization") auth: String,
+        @Header(DOMAIN_HEADER) domain: String
+    ): Single<AppInfo>
+
+    @FormUrlEncoded
+    @POST("api/v1/push/subscription")
+    fun subscribePush(
+        @Header("Authorization") auth: String,
+        @Header(DOMAIN_HEADER) domain: String,
+        @Field("subscription[endpoint]") endpoint: String,
+        @Field("subscription[keys][p256dh]") p256dh: String,
+        @Field("subscription[keys][auth]") authSecret: String,
+        @FieldMap alerts: Map<String, Boolean>
+    ): Completable
+
+    @DELETE("api/v1/push/subscription")
+    fun unsubscribePush(
+        @Header("Authorization") auth: String,
+        @Header(DOMAIN_HEADER) domain: String
+    ): Completable
 }

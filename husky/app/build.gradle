@@ -265,6 +265,9 @@ dependencies {
     implementation(libs.sparkbutton)
     implementation(libs.timber)
 
+    // UnifiedPush
+    implementation(libs.unifiedpush)
+
     // Testing dependencies
     testImplementation(libs.testing.androidx.junit)
     testImplementation(libs.testing.junit)

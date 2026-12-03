@@ -22,4 +22,6 @@
     <string name="pref_title_gradient_for_media">Show colourful gradients for hidden media</string>
     <string name="action_access_scheduled_toot">Scheduled posts</string>
     <string name="action_reply_to">Reply to</string>
+    <string name="pref_title_notification">Notification</string>
+    <string name="pref_title_notification_method">Notification Method</string>
 </resources>

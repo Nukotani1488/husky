@@ -469,5 +469,7 @@
     <string name="error_media_upload_size">ファイルが大きすぎます</string>
     <string name="notification_emoji_name">絵文字反応</string>
     <string name="title_emoji_reacted_by">%s 誰が反応したか</string>
+    <string name="pref_title_notification">通知</string>
     <string name="pref_title_hide_muted_users">ミュートされたユーザーを隠す</string>
+    <string name="pref_title_notification_method">通知方法</string>
 </resources>

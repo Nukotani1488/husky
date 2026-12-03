@@ -228,6 +228,12 @@ class PreferencesFragment : PreferenceFragmentCompat() {
                 }
             }
 
+                //UnifiedPush
+            preferenceCategory(R.string.pref_title_notification) {
+                listPreference {
+                    setTitle(R.string.pref_title_notification_method)
+                }
+            }
             preferenceCategory(R.string.pref_title_composing) {
                 switchPreference {
                     setDefaultValue(false)

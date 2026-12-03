@@ -11,7 +11,7 @@ buildVersions.encoding = "UTF-8"
 buildVersions.testinstrunner = "androidx.test.runner.AndroidJUnitRunner"
 
 buildVersions.versionCode = 204
-buildVersions.versionName = "1.6.1"
+buildVersions.versionName = "1.6.1-unifiedpush"
 
 // Beta version info
 def beta = [:]
